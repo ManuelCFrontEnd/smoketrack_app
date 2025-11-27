@@ -1,0 +1,434 @@
+:root {
+    --bg-color: #0f1115;
+    --card-bg: rgba(30, 34, 45, 0.6);
+    --text-primary: #ffffff;
+    --text-secondary: #a0a5b1;
+    --accent-color: #ff6b6b; /* Soft Red/Orange */
+    --accent-glow: rgba(255, 107, 107, 0.4);
+    --success-color: #4cd964;
+    --font-main: 'Outfit', sans-serif;
+    --nav-height: 70px;
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden; /* Prevent body scroll, handle in main */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Gradient Mesh */
+body::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 107, 107, 0.08), transparent 60%),
+                radial-gradient(circle at 10% 10%, rgba(76, 217, 100, 0.05), transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+}
+
+/* Header */
+.app-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.highlight {
+    color: var(--accent-color);
+}
+
+.date-display {
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px 100px 24px; /* Bottom padding for nav */
+    position: relative;
+}
+
+section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+section.active-section {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glassmorphism Utilities */
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-value.small {
+    font-size: 28px;
+}
+
+.stat-unit {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.timer-container {
+    padding: 32px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.timer-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-color), transparent);
+    opacity: 0.5;
+}
+
+.timer-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 12px;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+/* Action Area */
+.action-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.log-btn {
+    width: 100%;
+    height: 80px;
+    border: none;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent-color), #ff8e8e);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px var(--accent-glow);
+    transition: transform 0.1s, box-shadow 0.1s;
+    font-family: var(--font-main);
+}
+
+.log-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 5px 10px var(--accent-glow);
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.last-log-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* History List */
+.history-list {
+    padding: 16px;
+    min-height: 200px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-date {
+    font-weight: 500;
+}
+
+.history-stats {
+    text-align: right;
+}
+
+.history-count {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.history-avg {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Settings */
+.settings-list {
+    padding: 8px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.setting-title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.setting-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.setting-item.clickable {
+    cursor: pointer;
+}
+
+.setting-item.clickable:active {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.setting-item.danger .setting-title,
+.setting-item.danger i {
+    color: #ff4757;
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 8px 16px;
+    transition: color 0.2s;
+    font-family: var(--font-main);
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.nav-item.active {
+    color: var(--accent-color);
+}
+
+.nav-item.active i {
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+/* Mobile Landscape Tweaks */
+@media (max-height: 600px) and (orientation: landscape) {
+    .app-container {
+        max-width: 100%;
+    }
+
+    .bottom-nav {
+        /* Move to left side */
+        flex-direction: column;
+        width: 80px;
+        height: auto;
+        top: 24px;
+        bottom: 24px;
+        left: 24px;
+        right: auto;
+        justify-content: center;
+        gap: 32px;
+        padding: 20px 0;
+    }
+
+    .app-header {
+        padding-left: 120px; /* Offset for sidebar */
+    }
+
+    main {
+        padding-left: 120px; /* Offset for sidebar */
+        padding-bottom: 24px; /* Reset bottom padding */
+    }
+}

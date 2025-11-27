@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>SmokeFree - Tracker</title>
+    <meta
+      name="description"
+      content="Track your cigarette consumption and monitor intervals."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="app-header">
+        <h1>Smoke<span class="highlight">Track</span></h1>
+        <div class="date-display" id="currentDate">Today</div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main id="mainContent">
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="active-section">
+          <div class="stats-grid">
+            <div class="stat-card glass">
+              <span class="stat-label">Today</span>
+              <div class="stat-value" id="dailyCount">0</div>
+              <span class="stat-unit">cigarettes</span>
+            </div>
+            <div class="stat-card glass">
+              <span class="stat-label">Avg Interval</span>
+              <div class="stat-value small" id="avgInterval">--</div>
+              <span class="stat-unit">min/cig</span>
+            </div>
+          </div>
+
+          <div class="timer-container glass">
+            <span class="timer-label">Time Since Last</span>
+            <div class="timer-display" id="timeSinceTimer">00:00:00</div>
+          </div>
+
+          <div class="action-area">
+            <button id="logButton" class="log-btn">
+              <div class="btn-content">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span>Log Cigarette</span>
+              </div>
+              <div class="ripple-container"></div>
+            </button>
+            <p class="last-log-text">
+              Last log: <span id="lastLogTime">Never</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- HISTORY SECTION -->
+        <section id="history" class="hidden-section">
+          <h2>History</h2>
+          <div class="history-list glass" id="historyList">
+            <!-- History items will be injected here -->
+            <div class="empty-state">No history yet.</div>
+          </div>
+        </section>
+
+        <!-- SETTINGS SECTION -->
+        <section id="settings" class="hidden-section">
+          <h2>Settings</h2>
+          <div class="settings-list glass">
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-title">Notifications</span>
+                <span class="setting-desc">Get reminded after 2 hours</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifToggle" />
+                <span class="slider round"></span>
+              </label>
+            </div>
+            <div class="setting-item clickable" id="exportBtn">
+              <div class="setting-info">
+                <span class="setting-title">Export Data</span>
+                <span class="setting-desc">Download as JSON</span>
+              </div>
+              <i class="fa-solid fa-download"></i>
+            </div>
+            <div class="setting-item clickable danger" id="resetBtn">
+              <div class="setting-info">
+                <span class="setting-title">Reset All Data</span>
+                <span class="setting-desc">Clear all history and logs</span>
+              </div>
+              <i class="fa-solid fa-trash"></i>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav glass">
+        <button class="nav-item active" data-target="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Track</span>
+        </button>
+        <button class="nav-item" data-target="history">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>History</span>
+        </button>
+        <button class="nav-item" data-target="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
